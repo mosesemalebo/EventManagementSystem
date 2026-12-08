@@ -277,6 +277,13 @@
     <Content Include="Content\Site.css" />
     <Content Include="Images\icon-192.png" />
     <Content Include="Images\icon-512.png" />
+    <Content Include="Screenshots\AdminDashboard.png" />
+    <Content Include="Screenshots\BookingManagement.png" />
+    <Content Include="Screenshots\EventsPage.png" />
+    <Content Include="Screenshots\HomePage.png" />
+    <Content Include="Screenshots\Login.png" />
+    <Content Include="Screenshots\Register.png" />
+    <Content Include="Screenshots\UserDashboard.png" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
