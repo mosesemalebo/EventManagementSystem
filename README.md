@@ -96,3 +96,23 @@ The application is deployed using Microsoft Azure App Service, with Azure SQL Da
 ## Project Purpose
 
 This project was developed to demonstrate practical software development skills, including object-oriented programming, MVC architecture, database integration, authentication, role-based authorization, email integration and cloud deployment.
+
+## Application Screenshots
+
+### Home Page
+![Home Page](Screenshots/HomePage.png)
+
+### Login Page
+![Login Page](Screenshots/Login.png)
+
+### Register Page
+![Register Page](Screenshots/Register.png)
+
+### Admin Dashboard
+![Admin Dashboard](Screenshots/AdminDashboard.png)
+
+### Events Page
+![Events Page](Screenshots/EventsPage.png)
+
+### Booking Management
+![Booking Management](Screenshots/BookingManagement.png)
