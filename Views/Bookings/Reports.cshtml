@@ -1,0 +1,255 @@
+﻿
+@model EventManagementSystem.ViewModels.BookingReportViewModel
+
+@{
+    ViewBag.Title = "Booking Reports";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Booking Reports</h2>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h5>Total Bookings</h5>
+                <h3>@Model.TotalBookings</h3>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card p-3 shadow-sm">
+                <h5>Pending</h5>
+                <h3>@Model.PendingBookings</h3>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card p-3 shadow-sm">
+                <h5>Confirmed</h5>
+                <h3>@Model.ConfirmedBookings</h3>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card p-3 shadow-sm">
+                <h5>Rejected</h5>
+                <h3>@Model.RejectedBookings</h3>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card p-3 shadow-sm">
+                <h5>Cancelled</h5>
+                <h3>@Model.CancelledBookings</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <hr />
+
+    <h4>Filter Bookings</h4>
+
+    @using (Html.BeginForm("Reports", "Bookings", FormMethod.Get))
+    {
+        <div class="row mb-3">
+
+            <div class="col-md-4">
+                <label>Booking Status</label>
+
+                @Html.DropDownList(
+                              "status",
+                              new SelectList(
+                                  new[] { "Pending", "Confirmed", "Rejected", "Cancelled" },
+                                  Model.SelectedStatus
+                              ),
+                              "All Statuses",
+                              new { @class = "form-control" }
+                          )
+            </div>
+
+            <div class="col-md-4">
+                <label>Event</label>
+
+                @Html.DropDownList(
+                              "eventId",
+                              Model.Events,
+                              "All Events",
+                              new { @class = "form-control" }
+                          )
+            </div>
+
+            <div class="col-md-12 mt-3">
+
+                <button type="submit" class="btn btn-primary">
+                    Apply Filters
+                </button>
+
+                <a href="@Url.Action("Reports", "Bookings")"
+                   class="btn btn-secondary"
+                   style="margin-left: 10px;">
+                    Clear Filters
+                </a>
+
+                <a href="@Url.Action("ExportToExcel", "Bookings",
+        new {
+            status = Model.SelectedStatus,
+            eventId = Model.SelectedEventId
+        })"
+                   class="btn btn-success"
+                   style="margin-left: 20px;">
+                    <i class="glyphicon glyphicon-download-alt"></i>
+                    Export to Excel
+                </a>
+
+            </div>
+
+        </div>
+    }
+
+    <hr />
+
+    <h4>Booking Records</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="thead-dark">
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Event</th>
+                    <th>Attendee</th>
+                    <th>Email</th>
+                    <th>Booking Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model.Bookings.Any())
+                {
+                    foreach (var booking in Model.Bookings)
+                    {
+                        <tr>
+                            <td>@booking.BookingId</td>
+                            <td>@booking.Event.Title</td>
+                            <td>
+                                @booking.Attendee.FirstName
+                                @booking.Attendee.LastName
+                            </td>
+                            <td>@booking.Attendee.Email</td>
+                            <td>@booking.BookingDate.ToString("dd MMM yyyy")</td>
+                            <td>@booking.Status</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No bookings found.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    @{
+        int currentPage = (int)ViewBag.CurrentPage;
+        int totalPages = (int)ViewBag.TotalPages;
+        int totalRecords = (int)ViewBag.TotalRecords;
+        int pageSize = (int)ViewBag.PageSize;
+
+        int firstRecord = totalRecords == 0
+            ? 0
+            : ((currentPage - 1) * pageSize) + 1;
+
+        int lastRecord = Math.Min(currentPage * pageSize, totalRecords);
+    }
+
+    <!-- Pagination Information -->
+    <div class="row mt-3 align-items-center">
+
+        <div class="col-md-6 mb-2">
+            <p class="text-muted mb-0">
+                Showing @firstRecord to @lastRecord of @totalRecords bookings
+            </p>
+        </div>
+
+        <div class="col-md-6">
+            @if (totalPages > 1)
+            {
+                <nav aria-label="Booking report pagination">
+                    <ul class="pagination justify-content-md-end mb-0">
+
+                        <!-- Previous -->
+                        <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                            @if (currentPage > 1)
+                            {
+                                <a class="page-link"
+                                   href="@Url.Action("Reports", "Bookings", new {
+                                   status = Model.SelectedStatus,
+                                   eventId = Model.SelectedEventId,
+                                   page = currentPage - 1
+                               })">
+                                    Previous
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="page-link">Previous</span>
+                            }
+                        </li>
+
+                        <!-- Page Numbers -->
+                        @for (int i = 1; i <= totalPages; i++)
+                        {
+                            <li class="page-item @(i == currentPage ? "active" : "")">
+                                <a class="page-link"
+                                   href="@Url.Action("Reports", "Bookings", new {
+                                   status = Model.SelectedStatus,
+                                   eventId = Model.SelectedEventId,
+                                   page = i
+                               })">
+                                    @i
+                                </a>
+                            </li>
+                        }
+
+                        <!-- Next -->
+                        <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                            @if (currentPage < totalPages)
+                            {
+                                <a class="page-link"
+                                   href="@Url.Action("Reports", "Bookings", new {
+                                   status = Model.SelectedStatus,
+                                   eventId = Model.SelectedEventId,
+                                   page = currentPage + 1
+                               })">
+                                    Next
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="page-link">Next</span>
+                            }
+                        </li>
+
+                    </ul>
+                </nav>
+            }
+        </div>
+
+    </div>
+
+
+</div>

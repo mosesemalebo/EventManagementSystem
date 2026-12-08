@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Festive Bouquet</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(#1b2a49,#3b1f4a);
+            color: #fff;
+            font-family: Georgia,serif;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 1rem 0 .3rem;
+        }
+
+        p {
+            margin: 0 0 1rem;
+            font-size: 1.2rem;
+        }
+
+        svg {
+            width: 320px;
+            max-width: 90vw;
+        }
+
+        #bouquet {
+            transform-origin: 50% 95%;
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%,100% {
+                transform: rotate(-2deg)
+            }
+
+            50% {
+                transform: rotate(2deg)
+            }
+        }
+
+        .flower {
+            font-size: 54px;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+    </style>
+</head>
+<body>
+    <h1>Happy Holidays!</h1>
+    <p>Wishing you joy, love and blooming happiness.</p>
+    <p>With Love, Malebo M</p>
+
+    <svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg">
+        <g id="bouquet">
+            <g id="stems"></g>
+            <g id="flowers"></g>
+
+            <!-- wrapping paper -->
+            <path d="M180 415 L65 215 Q180 250 295 215 Z" fill="#f4a6c0" stroke="#fff" stroke-width="2" opacity="0.95" />
+            <path d="M180 415 L120 225 Q180 245 180 245 Z" fill="#fff" opacity="0.15" />
+
+            <!-- ribbon and bow -->
+            <rect x="132" y="322" width="96" height="12" rx="6" fill="#ffd54f" />
+            <ellipse cx="150" cy="328" rx="22" ry="11" fill="#ffd54f" transform="rotate(-20 150 328)" />
+            <ellipse cx="210" cy="328" rx="22" ry="11" fill="#ffd54f" transform="rotate(20 210 328)" />
+            <circle cx="180" cy="328" r="8" fill="#f9a825" />
+        </g>
+    </svg>
+
+    <script>
+        // x, y = flower position; the stem runs down to the gathering point
+        const blooms = [
+            { e: "🌻", x: 180, y: 55 },
+            { e: "🌹", x: 110, y: 95 },
+            { e: "🌷", x: 250, y: 95 },
+            { e: "🌸", x: 55, y: 150 },
+            { e: "🌺", x: 180, y: 125 },
+            { e: "🌼", x: 305, y: 150 },
+            { e: "🌷", x: 115, y: 170 },
+            { e: "🌹", x: 245, y: 170 },
+            { e: "💐", x: 180, y: 190 }
+        ];
+        const ns = "http://www.w3.org/2000/svg";
+        const stems = document.getElementById("stems");
+        const flowers = document.getElementById("flowers");
+
+        blooms.forEach(b => {
+            const line = document.createElementNS(ns, "line");
+            line.setAttribute("x1", b.x); line.setAttribute("y1", b.y + 20);
+            line.setAttribute("x2", 180); line.setAttribute("y2", 320);
+            line.setAttribute("stroke", "#4caf50");
+            line.setAttribute("stroke-width", "5");
+            line.setAttribute("stroke-linecap", "round");
+            stems.appendChild(line);
+
+            const t = document.createElementNS(ns, "text");
+            t.setAttribute("x", b.x); t.setAttribute("y", b.y);
+            t.setAttribute("class", "flower");
+            t.textContent = b.e;
+            flowers.appendChild(t);
+        });
+    </script>
+</body>
+</html>

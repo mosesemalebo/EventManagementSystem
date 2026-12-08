@@ -1,0 +1,31 @@
+﻿# Visual Studio
+.vs/
+*.suo
+*.user
+
+# Build files
+[Bb]in/
+[Oo]bj/
+
+# NuGet
+packages/
+
+# Temporary files
+*.log
+*.tmp
+*.cache
+
+# Local databases
+*.mdf
+*.ldf
+
+# Azure publishing credentials
+Properties/PublishProfiles/
+*.pubxml
+*.pubxml.user
+*.publishsettings
+
+# Environment secrets
+.env
+.env.*
+!.env.example

@@ -1,0 +1,143 @@
+﻿
+@model EventManagementSystem.Models.Booking
+
+@{
+    ViewBag.Title = "Booking Details";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Booking Details</h2>
+
+    <div class="card shadow-sm p-4">
+
+        <h4>Booking Information</h4>
+        <hr />
+
+        <dl class="dl-horizontal">
+
+            <dt>Booking ID</dt>
+            <dd>@Model.BookingId</dd>
+
+            <dt>Booking Date</dt>
+            <dd>@Model.BookingDate.ToString("dd MMM yyyy HH:mm")</dd>
+
+            <dt>Status</dt>
+            <dd>
+                @if (Model.Status == "Pending")
+                {
+                    <span class="label label-warning">Pending</span>
+                }
+                else if (Model.Status == "Confirmed")
+                {
+                    <span class="label label-success">Confirmed</span>
+                }
+                else if (Model.Status == "Rejected")
+                {
+                    <span class="label label-danger">Rejected</span>
+                }
+                else if (Model.Status == "Cancelled")
+                {
+                    <span class="label label-default">Cancelled</span>
+                }
+                else
+                {
+                    @Model.Status
+                }
+            </dd>
+
+        </dl>
+
+        <h4 class="mt-4">Event Information</h4>
+        <hr />
+
+        <dl class="dl-horizontal">
+
+            <dt>Event Title</dt>
+            <dd>
+                @(Model.Event != null ? Model.Event.Title : "N/A")
+            </dd>
+
+            <dt>Event Date</dt>
+            <dd>
+                @(Model.Event != null
+            ? Model.Event.EventDate.ToString("dd MMM yyyy HH:mm")
+            : "N/A")
+            </dd>
+
+        </dl>
+
+        <h4 class="mt-4">Attendee Information</h4>
+        <hr />
+
+        <dl class="dl-horizontal">
+
+            <dt>Full Name</dt>
+            <dd>
+                @(Model.Attendee != null
+                    ? Model.Attendee.FirstName + " " + Model.Attendee.LastName
+                    : "N/A")
+            </dd>
+
+            <dt>Email Address</dt>
+            <dd>
+                @(Model.Attendee != null
+                    ? Model.Attendee.Email
+                    : "N/A")
+            </dd>
+
+        </dl>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <h4 class="mt-4">Account Information</h4>
+            <hr />
+
+            <dl class="dl-horizontal">
+
+                <dt>Account Name</dt>
+                <dd>
+                    @(Model.ApplicationUser != null &&
+                      !string.IsNullOrEmpty(Model.ApplicationUser.FullName)
+                        ? Model.ApplicationUser.FullName
+                        : "N/A")
+                </dd>
+
+                <dt>Account Email</dt>
+                <dd>
+                    @(Model.ApplicationUser != null
+                        ? Model.ApplicationUser.Email
+                        : "N/A")
+                </dd>
+
+            </dl>
+        }
+
+    </div>
+
+    <div class="mt-4">
+
+        @if (User.IsInRole("Admin"))
+        {
+            @Html.ActionLink(
+                     "Back to Manage Bookings",
+                     "Manage",
+                     "Bookings",
+                     null,
+                     new { @class = "btn btn-primary" }
+                 )
+        }
+        else
+        {
+            @Html.ActionLink(
+                     "Back to My Bookings",
+                     "Index",
+                     "Bookings",
+                     null,
+                     new { @class = "btn btn-primary" }
+                 )
+        }
+
+    </div>
+
+</div>

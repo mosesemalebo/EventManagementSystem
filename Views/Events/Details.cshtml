@@ -1,0 +1,40 @@
+﻿
+@model EventManagementSystem.Models.Event
+
+@{
+    ViewBag.Title = "Event Details";
+}
+
+<div class="container mt-4">
+
+    <h2>Event Details</h2>
+    <hr />
+
+    <dl class="row">
+
+        <dt class="col-sm-3">Event Name</dt>
+        <dd class="col-sm-9">@Model.Title</dd>
+
+        <dt class="col-sm-3">Description</dt>
+        <dd class="col-sm-9">@Model.Description</dd>
+
+        <dt class="col-sm-3">Venue</dt>
+        <dd class="col-sm-9">@Model.Venue</dd>
+
+        <dt class="col-sm-3">Event Date</dt>
+        <dd class="col-sm-9">@Model.EventDate.ToString("dd MMM yyyy HH:mm")</dd>
+
+        <dt class="col-sm-3">Capacity</dt>
+        <dd class="col-sm-9">@Model.Capacity</dd>
+
+    </dl>
+
+    <p>
+        @Html.ActionLink("Edit Event", "Edit", new { id = Model.EventId },
+                 new { @class = "btn btn-primary" })
+
+        @Html.ActionLink("Back to Events", "Index", null,
+                 new { @class = "btn btn-secondary" })
+    </p>
+
+</div>

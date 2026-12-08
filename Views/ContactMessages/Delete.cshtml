@@ -1,0 +1,71 @@
+﻿
+@model EventManagementSystem.Models.ContactMessage
+
+@{
+    ViewBag.Title = "Delete Message";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4" style="color: #002b49; font-weight: 700;">
+        Delete Contact Message
+    </h2>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">Confirm Message Deletion</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-warning">
+                Are you sure you want to permanently delete this message?
+                This action cannot be undone.
+            </div>
+
+            <dl class="row">
+
+                <dt class="col-md-3">Sender Name</dt>
+                <dd class="col-md-9">@Model.FullName</dd>
+
+                <dt class="col-md-3">Email Address</dt>
+                <dd class="col-md-9">@Model.Email</dd>
+
+                <dt class="col-md-3">Subject</dt>
+                <dd class="col-md-9">@Model.Subject</dd>
+
+                <dt class="col-md-3">Date Submitted</dt>
+                <dd class="col-md-9">
+                    @Model.SubmittedAt.ToString("dd MMM yyyy HH:mm")
+                </dd>
+
+                <dt class="col-md-3">Status</dt>
+                <dd class="col-md-9">@Model.Status</dd>
+
+            </dl>
+
+            <hr />
+
+            @using (Html.BeginForm("Delete", "ContactMessages",
+                new { id = Model.ContactMessageId }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <button type="submit" class="btn btn-danger">
+                    Yes, Delete Message
+                </button>
+
+                @Html.ActionLink(
+                         "Cancel",
+                         "Details",
+                         new { id = Model.ContactMessageId },
+                         new { @class = "btn btn-secondary ms-2" }
+                     )
+            }
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,152 @@
+﻿
+@model IEnumerable<EventManagementSystem.Models.Event>
+
+@{
+    ViewBag.Title = "Events";
+    var bookingCounts = ViewBag.BookingCounts as Dictionary<int, int>;
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Events</h2>
+
+        @Html.ActionLink("Create New Event", "Create", "Events",
+                 null, new { @class = "btn btn-primary" })
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="card p-3 mb-4 shadow-sm">
+
+        <h4>Search and Filter Events</h4>
+
+        @using (Html.BeginForm("Index", "Events", FormMethod.Get))
+        {
+            <div class="row">
+
+                <div class="col-md-5 mb-3">
+                    <label>Search Event</label>
+
+                    <input type="text"
+                           name="searchTerm"
+                           class="form-control"
+                           placeholder="Search by event name or venue..."
+                           value="@ViewBag.SearchTerm" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Event Date</label>
+
+                    <select name="upcomingOnly" class="form-control">
+                        <option value="false"
+                                @(ViewBag.UpcomingOnly == false ? "selected" : "")>
+                            All Events
+                        </option>
+
+                        <option value="true"
+                                @(ViewBag.UpcomingOnly == true ? "selected" : "")>
+                            Upcoming Events Only
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 mb-3 d-flex align-items-end">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Search
+                    </button>
+
+                    <a href="@Url.Action("Index", "Events")"
+                       class="btn btn-secondary"
+                       style="margin-left: 10px;">
+                        Clear
+                    </a>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No events match your search or filter.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Venue</th>
+                        <th>Event Date</th>
+                        <th>Capacity</th>
+                        <th>Booked</th>
+                        <th>Available Spaces</th>
+                        <th>Availability Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        var booked = bookingCounts != null &&
+                                     bookingCounts.ContainsKey(item.EventId)
+                            ? bookingCounts[item.EventId]
+                            : 0;
+
+                        var available = Math.Max(0, item.Capacity - booked);
+
+                        <tr>
+                            <td>@item.Title</td>
+                            <td>@item.Venue</td>
+                            <td>@item.EventDate.ToString("dd MMM yyyy HH:mm")</td>
+                            <td>@item.Capacity</td>
+                            <td>@booked</td>
+                            <td>@available</td>
+
+                            <td>
+                                @if (available == 0)
+                                {
+                                    <span class="label label-danger">
+                                        Event Full
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="label label-success">
+                                        Available
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @Html.ActionLink("Details", "Details",
+                                         new { id = item.EventId }) |
+
+                                @Html.ActionLink("Edit", "Edit",
+                                         new { id = item.EventId }) |
+
+                                @Html.ActionLink("Delete", "Delete",
+                                         new { id = item.EventId })
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

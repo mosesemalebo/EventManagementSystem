@@ -1,0 +1,298 @@
+﻿
+@using System.Linq
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="manifest" href="@Url.Content("~/manifest.json")" />
+
+    <meta name="theme-color" content="#2390cc" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Event Management System</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.75);
+            transition: all 0.2s ease-in-out;
+            border-radius: 5px;
+            margin: 0 3px;
+        }
+
+            .navbar-nav .nav-link:hover {
+                color: #ffffff;
+                background-color: rgba(255, 255, 255, 0.10);
+            }
+
+            .navbar-nav .nav-link.active {
+                color: #ffffff !important;
+                background-color: rgba(255, 255, 255, 0.15);
+                border-bottom: 3px solid #2390cc;
+                font-weight: 600;
+            }
+
+                .navbar-nav .nav-link.active:hover {
+                    background-color: rgba(255, 255, 255, 0.20);
+                }
+    </style>
+</head>
+<body>
+
+    @{
+        var currentController = ViewContext.RouteData.Values["controller"].ToString();
+        var currentAction = ViewContext.RouteData.Values["action"].ToString();
+
+        var unreadContactMessages = 0;
+
+        if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+        {
+            using (var db = new EventManagementSystem.Models.ApplicationDbContext())
+            {
+                unreadContactMessages = db.ContactMessages
+                    .Count(m => m.Status == "Unread");
+            }
+        }
+    }
+
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+
+        <div class="container">
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                if (User.IsInRole("Admin"))
+                {
+                    @Html.ActionLink("Event Management System",
+                                            "Dashboard", "Home",
+                                            null, new { @class = "navbar-brand" })
+                }
+                else if (User.IsInRole("StandardUser"))
+                {
+                    @Html.ActionLink("Event Management System",
+                                            "UserDashboard", "Home",
+                                            null, new { @class = "navbar-brand" })
+                }
+                else
+                {
+                    @Html.ActionLink("Event Management System",
+                                            "Index", "Home",
+                                            null, new { @class = "navbar-brand" })
+                }
+            }
+            else
+            {
+                @Html.ActionLink("Event Management System",
+                                        "Index", "Home",
+                                        null, new { @class = "navbar-brand" })
+            }
+
+            <button type="button"
+                    class="navbar-toggler"
+                    data-bs-toggle="collapse"
+                    data-bs-target=".navbar-collapse"
+                    title="Toggle navigation"
+                    aria-controls="navbarSupportedContent"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+
+                <ul class="navbar-nav flex-grow-1">
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                @Html.ActionLink("Dashboard", "Dashboard", "Home",
+                                                        null, new
+                                                        {
+                                                            @class = currentController == "Home" && currentAction == "Dashboard"
+                                                                ? "nav-link active" : "nav-link"
+                                                        })
+                            </li>
+
+                            <li class="nav-item">
+                                @Html.ActionLink("Manage Events", "Index", "Events",
+                                                        null, new
+                                                        {
+                                                            @class = currentController == "Events"
+                                                                ? "nav-link active" : "nav-link"
+                                                        })
+                            </li>
+
+                            <li class="nav-item">
+                                @Html.ActionLink("Manage Attendees", "Index", "Attendees",
+                                                        null, new
+                                                        {
+                                                            @class = currentController == "Attendees"
+                                                                ? "nav-link active" : "nav-link"
+                                                        })
+                            </li>
+
+                            <li class="nav-item">
+                                @Html.ActionLink("Manage All Bookings", "Manage", "Bookings",
+                                                        null, new
+                                                        {
+                                                            @class = currentController == "Bookings"
+                                                                ? "nav-link active" : "nav-link"
+                                                        })
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="@Url.Action("Index", "ContactMessages")"
+                                   class="@(currentController == "ContactMessages" ? "nav-link active" : "nav-link")">
+
+                                    Contact Messages
+
+                                    @if (unreadContactMessages > 0)
+                                    {
+                                        <span class="badge bg-danger ms-1">
+                                            @unreadContactMessages
+                                        </span>
+                                    }
+                                </a>
+                            </li>
+                        }
+
+                        if (User.IsInRole("StandardUser"))
+                        {
+                            <li class="nav-item">
+                                @Html.ActionLink("Dashboard", "UserDashboard", "Home",
+                                                        null, new
+                                                        {
+                                                            @class = currentController == "Home" && currentAction == "UserDashboard"
+                                                                ? "nav-link active" : "nav-link"
+                                                        })
+                            </li>
+
+                            <li class="nav-item">
+                                @Html.ActionLink("Browse Events", "Index", "Events",
+                                                        null, new
+                                                        {
+                                                            @class = currentController == "Events"
+                                                                ? "nav-link active" : "nav-link"
+                                                        })
+                            </li>
+
+                            <li class="nav-item">
+                                @Html.ActionLink("Create Booking", "Create", "Bookings",
+                                                        null, new
+                                                        {
+                                                            @class = currentController == "Bookings" && currentAction == "Create"
+                                                                ? "nav-link active" : "nav-link"
+                                                        })
+                            </li>
+
+                            <li class="nav-item">
+                                @Html.ActionLink("My Bookings", "Index", "Bookings",
+                                                        null, new
+                                                        {
+                                                            @class = currentController == "Bookings" && currentAction != "Create"
+                                                                ? "nav-link active" : "nav-link"
+                                                        })
+                            </li>
+                        }
+
+                        <li class="nav-item">
+                            @Html.ActionLink("Logout", "Logout", "Account",
+                                                    null, new { @class = "nav-link" })
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            @Html.ActionLink("Home", "Index", "Home",
+                                                    null, new
+                                                    {
+                                                        @class = currentController == "Home" && currentAction == "Index"
+                                                            ? "nav-link active" : "nav-link"
+                                                    })
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink("About", "About", "Home",
+                                                    null, new
+                                                    {
+                                                        @class = currentController == "Home" && currentAction == "About"
+                                                            ? "nav-link active" : "nav-link"
+                                                    })
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink("Contact", "Contact", "Home",
+                                                    null, new
+                                                    {
+                                                        @class = currentController == "Home" && currentAction == "Contact"
+                                                            ? "nav-link active" : "nav-link"
+                                                    })
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink("Register", "Register", "Account",
+                                                    null, new
+                                                    {
+                                                        @class = currentController == "Account" && currentAction == "Register"
+                                                            ? "nav-link active" : "nav-link"
+                                                    })
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink("Login", "Login", "Account",
+                                                    null, new
+                                                    {
+                                                        @class = currentController == "Account" && currentAction == "Login"
+                                                            ? "nav-link active" : "nav-link"
+                                                    })
+                        </li>
+                    }
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <div class="container body-content">
+
+        @RenderBody()
+
+        <hr />
+
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Event Management System</p>
+        </footer>
+
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+</body>
+
+
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+            navigator.serviceWorker.register(
+                '@Url.Content("~/service-worker.js")'
+            )
+            .then(function (registration) {
+                console.log("Service Worker registered successfully:", registration.scope);
+            })
+            .catch(function (error) {
+                console.error("Service Worker registration failed:", error);
+            });
+        });
+    }
+</script>
+
+</html>

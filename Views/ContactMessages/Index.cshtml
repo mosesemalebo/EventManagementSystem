@@ -1,0 +1,102 @@
+﻿
+@model IEnumerable<EventManagementSystem.Models.ContactMessage>
+
+@{
+    ViewBag.Title = "Contact Messages";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="color: #002b49; font-weight: 700;">
+            Contact Messages
+        </h2>
+
+        <span class="badge bg-primary fs-6">
+            Total Messages: @Model.Count()
+        </span>
+    </div>
+
+    @if (TempData["MessageSuccess"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["MessageSuccess"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No contact messages have been received yet.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead style="background-color: #002b49; color: white;">
+                    <tr>
+                        <th>Sender</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Date Submitted</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var message in Model)
+                    {
+                        <tr>
+                            <td>@message.FullName</td>
+
+                            <td>@message.Email</td>
+
+                            <td>@message.Subject</td>
+
+                            <td>
+                                @message.SubmittedAt.ToString("dd MMM yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                @if (message.Status == "Unread")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Unread
+                                    </span>
+                                }
+                                else if (message.Status == "Read")
+                                {
+                                    <span class="badge bg-info text-dark">
+                                        Read
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        Replied
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @Html.ActionLink(
+                                         "View",
+                                         "Details",
+                                         new { id = message.ContactMessageId },
+                                         new { @class = "btn btn-sm btn-primary" }
+                                     )
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

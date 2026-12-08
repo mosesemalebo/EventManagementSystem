@@ -1,0 +1,225 @@
+﻿
+@{
+    ViewBag.Title = "About Us";
+}
+
+<style>
+    .about-hero {
+        background: linear-gradient(120deg, #002b49, #2390cc);
+        color: white;
+        padding: 65px 30px;
+        text-align: center;
+        border-radius: 12px;
+        margin-top: 25px;
+    }
+
+        .about-hero h1 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .about-hero p {
+            font-size: 18px;
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+    .about-section {
+        margin-top: 50px;
+    }
+
+        .about-section h2 {
+            color: #002b49;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .about-section p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+    .about-card {
+        background: #f3f8fc;
+        padding: 25px;
+        border-radius: 10px;
+        height: 100%;
+        border: 1px solid #e5e5e5;
+    }
+
+        .about-card h4 {
+            color: #002b49;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+    .about-feature {
+        padding: 12px 0;
+        border-bottom: 1px solid #e5e5e5;
+        color: #444;
+    }
+
+        .about-feature:last-child {
+            border-bottom: none;
+        }
+
+    .about-cta {
+        background: #002b49;
+        color: white;
+        padding: 40px 20px;
+        border-radius: 10px;
+        text-align: center;
+        margin: 50px 0;
+    }
+
+        .about-cta h2 {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .about-cta p {
+            margin-bottom: 22px;
+        }
+
+        .about-cta a {
+            background: white;
+            color: #002b49;
+            padding: 11px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .about-cta a:hover {
+                background: #e6f5ff;
+            }
+
+    @@media (max-width: 768px) {
+        .about-hero h1 {
+            font-size: 30px;
+        }
+
+        .about-hero {
+            padding: 45px 20px;
+        }
+    }
+</style>
+
+<main class="container">
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <h1>About Our Platform</h1>
+
+        <p>
+            Bringing event planning, organization and booking management
+            together in one convenient platform.
+        </p>
+    </section>
+
+    <!-- Introduction -->
+    <section class="about-section">
+
+        <h2>Who We Are</h2>
+
+        <p>
+            The Event Management System is a web-based application
+            developed to simplify the process of organizing and managing
+            events. The platform provides a centralized space where
+            administrators can manage events, maintain attendee records
+            and monitor bookings.
+        </p>
+
+        <p>
+            Registered users can explore available events, make bookings
+            and keep track of their booking information through their
+            personal dashboard.
+        </p>
+
+    </section>
+
+    <!-- Mission and Vision -->
+    <section class="about-section">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="about-card">
+                    <h4>Our Mission</h4>
+
+                    <p>
+                        To simplify event management by providing an
+                        organized and user-friendly platform for managing
+                        events, attendees and bookings efficiently.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="about-card">
+                    <h4>Our Vision</h4>
+
+                    <p>
+                        To provide a reliable and accessible event
+                        management solution that improves organization,
+                        communication and the overall event booking
+                        experience.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Platform Features -->
+    <section class="about-section">
+
+        <h2>What Our Platform Offers</h2>
+
+        <div class="about-feature">
+            <strong>Event Management:</strong>
+            Create, update, view and manage events.
+        </div>
+
+        <div class="about-feature">
+            <strong>Attendee Management:</strong>
+            Maintain and organize attendee information.
+        </div>
+
+        <div class="about-feature">
+            <strong>Booking Management:</strong>
+            Create bookings and monitor their statuses.
+        </div>
+
+        <div class="about-feature">
+            <strong>User Authentication:</strong>
+            Secure registration, login and role-based access.
+        </div>
+
+        <div class="about-feature">
+            <strong>Reporting Dashboard:</strong>
+            View booking statistics and event information.
+        </div>
+
+    </section>
+
+    <!-- Call to Action -->
+    <section class="about-cta">
+
+        <h2>Ready to Explore Our Platform?</h2>
+
+        <p>
+            Discover available events and experience simpler event management.
+        </p>
+
+        <a href="@Url.Action("Index", "Events")">
+            Explore Events
+        </a>
+
+    </section>
+
+</main>

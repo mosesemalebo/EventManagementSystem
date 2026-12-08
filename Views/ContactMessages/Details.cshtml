@@ -1,0 +1,159 @@
+﻿
+@model EventManagementSystem.Models.ContactMessage
+
+@{
+    ViewBag.Title = "Message Details";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4" style="color: #002b49; font-weight: 700;">
+        Message Details
+    </h2>
+
+    @if (TempData["MessageSuccess"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["MessageSuccess"]
+        </div>
+    }
+
+    <div class="card shadow-sm">
+
+        <div class="card-header text-white"
+             style="background-color: #002b49;">
+
+            <h5 class="mb-0">Contact Message #@Model.ContactMessageId</h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <strong>Sender Name:</strong>
+                </div>
+                <div class="col-md-9">
+                    @Model.FullName
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <strong>Email Address:</strong>
+                </div>
+                <div class="col-md-9">
+                    <a href="mailto:@Model.Email">@Model.Email</a>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <strong>Subject:</strong>
+                </div>
+                <div class="col-md-9">
+                    @Model.Subject
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <strong>Date Submitted:</strong>
+                </div>
+                <div class="col-md-9">
+                    @Model.SubmittedAt.ToString("dd MMMM yyyy HH:mm")
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <strong>Status:</strong>
+                </div>
+                <div class="col-md-9">
+
+                    @if (Model.Status == "Unread")
+                    {
+                        <span class="badge bg-warning text-dark">Unread</span>
+                    }
+                    else if (Model.Status == "Read")
+                    {
+                        <span class="badge bg-info text-dark">Read</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Replied</span>
+                    }
+
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="mb-4">
+                <strong>Message:</strong>
+
+                <div class="border rounded p-3 mt-2"
+                     style="background-color: #f8f9fa; white-space: pre-wrap;">
+                    @Model.Message
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                @if (Model.Status == "Unread")
+                {
+                    using (Html.BeginForm("MarkAsRead", "ContactMessages",
+                        new { id = Model.ContactMessageId },
+                        FormMethod.Post, new { @class = "d-inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit" class="btn btn-info">
+                            Mark as Read
+                        </button>
+                    }
+                }
+
+                @if (Model.Status != "Replied")
+                {
+                    using (Html.BeginForm("MarkAsReplied", "ContactMessages",
+                        new { id = Model.ContactMessageId },
+                        FormMethod.Post, new { @class = "d-inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit" class="btn btn-success">
+                            Mark as Replied
+                        </button>
+                    }
+                }
+
+                @Html.ActionLink(
+                         "Delete Message",
+                         "Delete",
+                         new { id = Model.ContactMessageId },
+                         new { @class = "btn btn-danger" }
+                     )
+
+                @Html.ActionLink(
+                         "Back to Messages",
+                         "Index",
+                         null,
+                         new { @class = "btn btn-secondary" }
+                     )
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

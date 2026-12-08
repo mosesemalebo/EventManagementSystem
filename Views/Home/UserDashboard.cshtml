@@ -1,0 +1,207 @@
+﻿
+@using EventManagementSystem.Models
+
+@{
+    ViewBag.Title = "My Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">My Dashboard</h2>
+
+    <p class="text-muted">
+        Welcome! Here's an overview of your event bookings.
+    </p>
+
+    <!-- Summary Cards -->
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5>My Total Bookings</h5>
+                    <h2>@ViewBag.TotalBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5>Confirmed Bookings</h5>
+                    <h2>@ViewBag.ConfirmedBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5>Pending Bookings</h5>
+                    <h2>@ViewBag.PendingBookings</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr />
+
+    <!-- Upcoming Events -->
+    <h3 class="mb-3">My Upcoming Events</h3>
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h5>
+                Confirmed Upcoming Events:
+                @ViewBag.UpcomingEvents
+            </h5>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Event Name</th>
+                            <th>Venue</th>
+                            <th>Event Date</th>
+                            <th>Booking Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (ViewBag.UpcomingBookings != null &&
+                             ViewBag.UpcomingBookings.Count > 0)
+                        {
+                            foreach (var booking in ViewBag.UpcomingBookings)
+                            {
+                                <tr>
+                                    <td>@booking.Event.Title</td>
+                                    <td>@booking.Event.Venue</td>
+                                    <td>
+                                        @booking.Event.EventDate.ToString("dd MMM yyyy HH:mm")
+                                    </td>
+                                    <td>
+                                        <span class="label label-success">
+                                            @booking.Status
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center">
+                                    You don't have any confirmed upcoming events yet.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <hr />
+
+    <!-- Recent Bookings -->
+    <h3 class="mb-3">My Recent Bookings</h3>
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Event</th>
+                            <th>Attendee</th>
+                            <th>Booking Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (ViewBag.RecentBookings != null &&
+                             ViewBag.RecentBookings.Count > 0)
+                        {
+                            foreach (var booking in ViewBag.RecentBookings)
+                            {
+
+                            <td>
+                                @if (booking.Status == "Pending")
+                                {
+                                    <span class="label label-warning">Pending</span>
+                                    <p class="text-muted small mt-2">
+                                        Your booking is awaiting Admin approval.
+                                    </p>
+                                }
+                                else if (booking.Status == "Confirmed")
+                                {
+                                    <span class="label label-success">Confirmed</span>
+                                    <p class="text-success small mt-2">
+                                        Great news! Your booking has been confirmed.
+                                    </p>
+                                }
+                                else if (booking.Status == "Rejected")
+                                {
+                                    <span class="label label-danger">Rejected</span>
+                                    <p class="text-danger small mt-2">
+                                        Your booking was rejected by the Admin.
+                                    </p>
+                                }
+                                else if (booking.Status == "Cancelled")
+                                {
+                                    <span class="label label-default">Cancelled</span>
+                                    <p class="text-muted small mt-2">
+                                        This booking has been cancelled.
+                                    </p>
+                                }
+                                else
+                                {
+                                    @booking.Status
+                                }
+                            </td>
+
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                You haven't made any bookings yet.
+                            </td>
+                        </tr>
+                    }
+                        </tbody>
+
+                    </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <h3 class="mb-3">Quick Actions</h3>
+
+    <div class="mb-4">
+
+        @Html.ActionLink("Browse Events", "Index", "Events",
+                 null, new { @class = "btn btn-primary mr-2" })
+
+        @Html.ActionLink("Create Booking", "Create", "Bookings",
+                 null, new { @class = "btn btn-success mr-2" })
+
+        @Html.ActionLink("My Bookings", "Index", "Bookings",
+                 null, new { @class = "btn btn-info" })
+
+    </div>
+
+</div>

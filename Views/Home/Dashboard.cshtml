@@ -1,0 +1,468 @@
+﻿
+@{
+    ViewBag.Title = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <p class="text-muted">Welcome to your Event Management System.</p>
+
+
+    <!-- Dashboard Filters -->
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h5 class="mb-3">Filter Booking Analytics</h5>
+
+            @using (Html.BeginForm("Dashboard", "Home", FormMethod.Get))
+            {
+                <div class="row">
+
+                    <div class="col-md-3 mb-3">
+                        <label>Start Date</label>
+                        <input type="date"
+                               name="startDate"
+                               class="form-control"
+                               value="@ViewBag.StartDate" />
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>End Date</label>
+                        <input type="date"
+                               name="endDate"
+                               class="form-control"
+                               value="@ViewBag.EndDate" />
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Event</label>
+                        @Html.DropDownList(
+                                 "eventId",
+                                 (SelectList)ViewBag.Events,
+                                 "All Events",
+                                 new { @class = "form-control" }
+                             )
+                    </div>
+
+                    <div class="col-md-3 mb-3 d-flex align-items-end">
+
+                        <button type="submit"
+                                class="btn btn-primary"
+                                style="margin-right: 20px;">
+                            Apply Filters
+                        </button>
+
+                        @Html.ActionLink(
+                                "Reset",
+                                "Dashboard",
+                                "Home",
+                                null,
+                                new
+                                {
+                                    @class = "btn btn-secondary",
+                                    style = "margin-left: 10px;"
+                                }
+                            )
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+
+    <!-- Summary Cards -->
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5>Total Events</h5>
+                    <h2>@ViewBag.TotalEvents</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5>Total Bookings</h5>
+                    <h2>@ViewBag.TotalBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5>Total Attendees</h5>
+                    <h2>@ViewBag.TotalAttendees</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5>Upcoming Events</h5>
+                    <h2>@ViewBag.UpcomingEvents</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr />
+
+    <!-- Booking Overview -->
+    <h3 class="mb-3">Booking Overview</h3>
+
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h5>Pending Bookings</h5>
+                    <h2>@ViewBag.PendingBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <h5>Confirmed Bookings</h5>
+                    <h2>@ViewBag.ConfirmedBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-danger">
+                <div class="card-body">
+                    <h5>Rejected Bookings</h5>
+                    <h2>@ViewBag.RejectedBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-secondary">
+                <div class="card-body">
+                    <h5>Cancelled Bookings</h5>
+                    <h2>@ViewBag.CancelledBookings</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Confirmation Rate -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card border-success shadow-sm">
+                <div class="card-body">
+                    <h5>Booking Confirmation Rate</h5>
+                    <h2 class="text-success">
+                        @ViewBag.ConfirmationRate%
+                    </h2>
+                    <p class="text-muted mb-0">
+                        Percentage of all bookings confirmed
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr />
+
+    <!-- Booking Analytics -->
+    <h3 class="mb-3">Booking Analytics</h3>
+
+    <!-- Booking Status Distribution -->
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="card-title text-center">
+                        Booking Status Distribution
+                    </h5>
+
+                    <div style="position: relative; height: 350px;">
+                        <canvas id="bookingChart"></canvas>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Booking Trends -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="card-title text-center">
+                        Monthly Booking Trends
+                    </h5>
+
+                    <div style="position: relative; height: 350px;">
+                        <canvas id="monthlyBookingsChart"></canvas>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Most Popular Events -->
+    <div class="row">
+
+        <div class="col-md-12 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="card-title text-center">
+                        Most Popular Events
+                    </h5>
+
+                    <div style="position: relative; height: 350px;">
+                        <canvas id="popularEventsChart"></canvas>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr />
+
+    <!-- Upcoming Events Table -->
+    <h3 class="mb-3">Upcoming Events</h3>
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Event Name</th>
+                            <th>Venue</th>
+                            <th>Event Date</th>
+                            <th>Capacity</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (ViewBag.NextEvents != null &&
+                             ViewBag.NextEvents.Count > 0)
+                        {
+                            foreach (var item in ViewBag.NextEvents)
+                            {
+                                <tr>
+                                    <td>@item.Title</td>
+                                    <td>@item.Venue</td>
+                                    <td>@item.EventDate.ToString("dd MMM yyyy HH:mm")</td>
+                                    <td>@item.Capacity</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center">
+                                    No upcoming events available.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <hr />
+
+    <!-- Quick Actions -->
+    <h3 class="mb-3">Quick Actions</h3>
+
+    <div class="mb-4">
+
+        @Html.ActionLink("Manage Events", "Index", "Events",
+                      null, new { @class = "btn btn-primary mr-2" })
+
+        @Html.ActionLink("View My Bookings", "Index", "Bookings",
+                      null, new { @class = "btn btn-success mr-2" })
+
+        @Html.ActionLink("Manage All Bookings", "Manage", "Bookings",
+                      null, new { @class = "btn btn-warning mr-2" })
+
+        @Html.ActionLink("Manage Attendees", "Index", "Attendees",
+                      null, new { @class = "btn btn-info" })
+
+    </div>
+
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Booking Status Distribution
+        var pending = @ViewBag.PendingBookings;
+        var confirmed = @ViewBag.ConfirmedBookings;
+        var rejected = @ViewBag.RejectedBookings;
+        var cancelled = @ViewBag.CancelledBookings;
+
+        new Chart(document.getElementById('bookingChart'), {
+            type: 'doughnut',
+
+            data: {
+                labels: ['Pending', 'Confirmed', 'Rejected', 'Cancelled'],
+
+                datasets: [{
+                    data: [pending, confirmed, rejected, cancelled],
+                    backgroundColor: [
+                        '#f0ad4e',
+                        '#5cb85c',
+                        '#d9534f',
+                        '#6c757d'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+
+                    title: {
+                        display: true,
+                        text: 'Booking Status Overview'
+                    }
+                }
+            }
+        });
+
+
+        // Monthly Booking Trends
+        var monthlyLabels = @Html.Raw(
+            Newtonsoft.Json.JsonConvert.SerializeObject(
+                ViewBag.MonthlyBookingLabels
+            )
+        );
+
+        var monthlyValues = @Html.Raw(
+            Newtonsoft.Json.JsonConvert.SerializeObject(
+                ViewBag.MonthlyBookingValues
+            )
+        );
+
+        new Chart(document.getElementById('monthlyBookingsChart'), {
+            type: 'line',
+
+            data: {
+                labels: monthlyLabels,
+
+                datasets: [{
+                    label: 'Total Bookings',
+                    data: monthlyValues,
+                    borderColor: '#2390cc',
+                    backgroundColor: 'rgba(35, 144, 204, 0.15)',
+                    borderWidth: 3,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+
+        // Most Popular Events
+        var popularEventLabels = @Html.Raw(
+            Newtonsoft.Json.JsonConvert.SerializeObject(
+                ViewBag.PopularEventLabels
+            )
+        );
+
+        var popularEventValues = @Html.Raw(
+            Newtonsoft.Json.JsonConvert.SerializeObject(
+                ViewBag.PopularEventValues
+            )
+        );
+
+        new Chart(document.getElementById('popularEventsChart'), {
+            type: 'bar',
+
+            data: {
+                labels: popularEventLabels,
+
+                datasets: [{
+                    label: 'Total Bookings',
+                    data: popularEventValues,
+                    backgroundColor: '#2390cc',
+                    borderColor: '#002b49',
+                    borderWidth: 1
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+    });
+</script>

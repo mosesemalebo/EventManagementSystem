@@ -1,0 +1,23 @@
+﻿
+@{
+    ViewBag.Title = "Access Denied";
+}
+
+<div class="container text-center" style="margin-top: 80px;">
+    <h1 class="text-danger">Access Denied</h1>
+
+    <h3>You don't have permission to access this page.</h3>
+
+    <p>
+        Your account does not have the required permissions
+        to perform this action.
+    </p>
+
+    <br />
+
+    @Html.ActionLink("Back to Events", "Index", "Events",
+            null, new { @class = "btn btn-primary" })
+
+    @Html.ActionLink("Go to Home", "Index", "Home",
+            null, new { @class = "btn btn-default" })
+</div>

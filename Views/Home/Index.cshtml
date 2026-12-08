@@ -1,0 +1,283 @@
+﻿
+@{
+    ViewBag.Title = "Home";
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(120deg, #002b49, #2390cc);
+        color: white;
+        padding: 90px 40px;
+        border-radius: 12px;
+        margin-top: 25px;
+        text-align: center;
+    }
+
+        .hero-section h1 {
+            font-size: 46px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            max-width: 750px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+    .hero-btn {
+        display: inline-block;
+        padding: 12px 28px;
+        margin: 6px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .hero-btn-primary {
+        background: white;
+        color: #002b49;
+    }
+
+        .hero-btn-primary:hover {
+            background: #e6f5ff;
+            color: #002b49;
+            text-decoration: none;
+        }
+
+    .hero-btn-outline {
+        border: 2px solid white;
+        color: white;
+    }
+
+        .hero-btn-outline:hover {
+            background: white;
+            color: #002b49;
+            text-decoration: none;
+        }
+
+    .section-heading {
+        color: #002b49;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .intro-text {
+        text-align: center;
+        color: #666;
+        max-width: 750px;
+        margin: 0 auto 40px;
+    }
+
+    .feature-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 30px 22px;
+        height: 100%;
+        border: 1px solid #e5e5e5;
+        transition: 0.3s;
+        text-align: center;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 43, 73, 0.12);
+        }
+
+    .feature-icon {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .feature-card h4 {
+        color: #002b49;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .feature-card p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    .home-about {
+        background: #f3f8fc;
+        padding: 55px 25px;
+        border-radius: 10px;
+        margin-top: 60px;
+        text-align: center;
+    }
+
+        .home-about h2 {
+            color: #002b49;
+            font-weight: 700;
+        }
+
+        .home-about p {
+            color: #555;
+            max-width: 800px;
+            margin: 15px auto;
+            line-height: 1.8;
+        }
+
+    .home-section {
+        margin-top: 65px;
+    }
+
+    @@media (max-width: 768px) {
+        .hero-section {
+            padding: 60px 20px;
+        }
+
+            .hero-section h1 {
+                font-size: 32px;
+            }
+
+            .hero-section p {
+                font-size: 16px;
+            }
+
+        .home-section {
+            margin-top: 40px;
+        }
+    }
+</style>
+
+<main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+
+        <h1>Welcome to Event Management System</h1>
+
+        <p>
+            Plan, organize and manage your events with ease.
+            From event creation to attendee registration and booking management,
+            everything you need is available in one convenient platform.
+        </p>
+
+        @if (User.Identity.IsAuthenticated)
+        {
+            <a href="@Url.Action("Index", "Events")"
+               class="hero-btn hero-btn-primary">
+                Explore Events
+            </a>
+
+            if (User.IsInRole("Admin"))
+            {
+                <a href="@Url.Action("Dashboard", "Home")"
+                   class="hero-btn hero-btn-outline">
+                    Admin Dashboard
+                </a>
+            }
+            else if (User.IsInRole("StandardUser"))
+            {
+                <a href="@Url.Action("UserDashboard", "Home")"
+                   class="hero-btn hero-btn-outline">
+                    My Dashboard
+                </a>
+            }
+        }
+        else
+        {
+            <a href="@Url.Action("Index", "Events")"
+               class="hero-btn hero-btn-primary">
+                Explore Events
+            </a>
+
+            <a href="@Url.Action("Register", "Account")"
+               class="hero-btn hero-btn-outline">
+                Get Started
+            </a>
+        }
+
+    </section>
+
+    <!-- Features Section -->
+    <section class="home-section">
+
+        <h2 class="section-heading">Everything You Need to Manage Events</h2>
+
+        <p class="intro-text">
+            Our platform provides simple and effective tools to help
+            organizers manage events and attendees manage their bookings.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h4>Event Management</h4>
+                    <p>
+                        Create, update and manage events while keeping
+                        important event information organized.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h4>Attendee Management</h4>
+                    <p>
+                        Keep track of attendees and maintain organized
+                        attendee information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🎟️</div>
+                    <h4>Booking Management</h4>
+                    <p>
+                        Create and manage event bookings while monitoring
+                        booking statuses and confirmations.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About Preview Section -->
+    <section class="home-about">
+
+        <h2>Making Event Management Easier</h2>
+
+        <p>
+            The Event Management System is designed to simplify the way
+            events are organized and managed. It brings event information,
+            attendee records and bookings together in one platform,
+            making event management more convenient and efficient.
+        </p>
+
+        <a href="@Url.Action("About", "Home")"
+           class="btn btn-primary">
+            Learn More About Us
+        </a>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section class="home-section text-center mb-5">
+
+        <h2 class="section-heading">Have Questions?</h2>
+
+        <p class="intro-text">
+            Need assistance or have feedback? We would love to hear from you.
+        </p>
+
+        <a href="@Url.Action("Contact", "Home")"
+           class="btn btn-primary">
+            Contact Us
+        </a>
+
+    </section>
+
+</main>

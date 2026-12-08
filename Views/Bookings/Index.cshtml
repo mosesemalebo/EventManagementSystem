@@ -1,0 +1,60 @@
+﻿
+@model IEnumerable<EventManagementSystem.Models.Booking>
+
+@{
+    ViewBag.Title = "Bookings";
+}
+
+<h2>Bookings</h2>
+
+<p>
+    @Html.ActionLink("Create New Booking", "Create")
+</p>
+
+<table class="table">
+    <tr>
+        <th>Event</th>
+        <th>Attendee</th>
+        <th>Booking Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@(item.Event != null ? item.Event.Title : "N/A")</td>
+            <td>
+                @(item.Attendee != null
+                    ? item.Attendee.FirstName + " " + item.Attendee.LastName
+                    : "N/A")
+            </td>
+            <td>@item.BookingDate.ToString("dd/MM/yyyy")</td>
+            <td>@item.Status</td>
+            <td>
+                @Html.ActionLink("Details", "Details", new { id = item.BookingId })
+
+                @if (item.Status == "Pending" || item.Status == "Confirmed")
+                {
+                    <span> | </span>
+
+                    using (Html.BeginForm("Cancel", "Bookings",
+                        new { id = item.BookingId },
+                        FormMethod.Post,
+                        new { style = "display:inline;" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-warning btn-sm"
+                                onclick="return confirm('Are you sure you want to cancel this booking?');">
+                            Cancel Booking
+                        </button>
+                    }
+                }
+                else
+                {
+                    <span> | Cancelled</span>
+                }
+            </td>
+        </tr>
+    }
+</table>

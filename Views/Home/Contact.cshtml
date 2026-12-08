@@ -1,0 +1,210 @@
+﻿
+@model EventManagementSystem.Models.ContactViewModel
+
+@{
+    ViewBag.Title = "Contact Us";
+}
+
+<style>
+    .contact-hero {
+        background: linear-gradient(120deg, #002b49, #2390cc);
+        color: white;
+        text-align: center;
+        padding: 55px 25px;
+        border-radius: 12px;
+        margin-top: 25px;
+    }
+
+        .contact-hero h1 {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .contact-hero p {
+            font-size: 17px;
+            margin-bottom: 0;
+        }
+
+    .contact-section {
+        margin: 45px 0;
+    }
+
+    .contact-card {
+        background: #f3f8fc;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        padding: 30px;
+        height: 100%;
+    }
+
+        .contact-card h3 {
+            color: #002b49;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+    .contact-info {
+        margin-bottom: 25px;
+    }
+
+        .contact-info h5 {
+            color: #2390cc;
+            font-weight: 700;
+        }
+
+        .contact-info p {
+            color: #555;
+            margin-bottom: 0;
+        }
+
+    .contact-form .form-control {
+        border-radius: 6px;
+        padding: 11px;
+    }
+
+    .contact-form label {
+        color: #002b49;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .contact-btn {
+        background: #002b49;
+        color: white;
+        padding: 12px 28px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+        .contact-btn:hover {
+            background: #2390cc;
+            color: white;
+        }
+
+    .field-validation-error {
+        color: #dc3545;
+        font-size: 13px;
+    }
+
+    @@media (max-width: 768px) {
+        .contact-hero h1 {
+            font-size: 30px;
+        }
+    }
+</style>
+
+<main class="container">
+
+    <section class="contact-hero">
+        <h1>Contact Us</h1>
+        <p>Have a question or need assistance? Get in touch with us.</p>
+    </section>
+
+    <section class="contact-section">
+
+        @if (TempData["ContactSuccess"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["ContactSuccess"]
+            </div>
+        }
+
+        <div class="row g-4">
+
+            <!-- Contact Information -->
+            <div class="col-md-5">
+
+                <div class="contact-card">
+
+                    <h3>Get In Touch</h3>
+
+                    <p class="mb-4">
+                        We welcome your questions, feedback and suggestions.
+                        Complete the contact form and let us know how we can help.
+                    </p>
+
+                    <div class="contact-info">
+                        <h5>Our Platform</h5>
+                        <p>Event Management System</p>
+                    </div>
+
+                    <div class="contact-info">
+                        <h5>Support</h5>
+                        <p>
+                            For assistance with events and bookings,
+                            please use the contact form.
+                        </p>
+                    </div>
+
+                    <div class="contact-info">
+                        <h5>Availability</h5>
+                        <p>Submit your enquiry at any time through our platform.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-md-7">
+
+                <div class="contact-card contact-form">
+
+                    <h3>Send Us a Message</h3>
+
+                    @using (Html.BeginForm("Contact", "Home", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.FullName)
+
+                            @Html.TextBoxFor(m => m.FullName,
+                                     new { @class = "form-control", placeholder = "Enter your full name" })
+
+                            @Html.ValidationMessageFor(m => m.FullName)
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Email)
+
+                            @Html.TextBoxFor(m => m.Email,
+                                     new { @class = "form-control", type = "email", placeholder = "Enter your email address" })
+
+                            @Html.ValidationMessageFor(m => m.Email)
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Subject)
+
+                            @Html.TextBoxFor(m => m.Subject,
+                                     new { @class = "form-control", placeholder = "Enter message subject" })
+
+                            @Html.ValidationMessageFor(m => m.Subject)
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Message)
+
+                            @Html.TextAreaFor(m => m.Message,
+                                     new { @class = "form-control", rows = "5", placeholder = "Write your message here..." })
+
+                            @Html.ValidationMessageFor(m => m.Message)
+                        </div>
+
+                        <button type="submit" class="contact-btn">
+                            Send Message
+                        </button>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
